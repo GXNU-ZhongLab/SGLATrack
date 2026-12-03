@@ -1,3 +1,5 @@
+**Official implementations of SGLATrack and SGLATrackV2 for real-time UAV tracking.**
+
 # SGLATrack (CVPR 2025)
 
 *Similarity-Guided Layer-Adaptive Vision Transformer for UAV Tracking*
