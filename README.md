@@ -2,9 +2,9 @@
 
 *Similarity-Guided Layer-Adaptive Vision Transformer for UAV Tracking*
 
-V1 uses a single vision transformer to match the target template against the search region in each frame. After the early encoder layers, a lightweight selector chooses one of the remaining layers to run before the tracker predicts the bounding box. A layer-wise similarity loss trains the selector to make this choice for each input, reducing computation during tracking.
+Vision transformers (ViTs) have emerged as a popular backbone for visual tracking. However, complete ViT architectures are too cumbersome to deploy for unmanned aerial vehicle (UAV) tracking which extremely emphasizes efficiency. In this study, we discover that many layers within lightweight ViT-based trackers tend to learn relatively redundant and repetitive target representations. Based on this observation, we propose a similarity-guided layer adaptation approach to optimize redundant ViT layers dynamically. Our approach disables a large number of representation-similar layers, and selectively retains only a single optimal layer among them for alleviating precision drop. By incorporating this approach into existing ViTs, we tailor previously complete ViT architectures into an efficient similarity-guided layer-adaptive framework, namely SGLATrack, for real-time UAV tracking. 
 
-[Paper](https://arxiv.org/abs/2503.06625) · [V1 code and instructions](SGLATrackV1/README.md)
+[Paper](https://arxiv.org/abs/2503.06625) · [V1 code and instructions](SGLATrackV1)
 
 ![V1 architecture showing the template and search tokens passing through a shared encoder, a layer selector, and the box prediction head.](assets/1overall.png)
 
@@ -12,7 +12,7 @@ V1 uses a single vision transformer to match the target template against the sea
 
 *Learning Adaptive Two-Stream One-Stage Vision Transformers for Real-Time UAV Tracking*
 
-V2 encodes the target template once in the first frame and caches its features. In each later frame, the search branch uses those features from its first layer and applies V1’s layer selection to skip redundant computation. To follow changes in the target’s appearance, it also carries a few search tokens that best match the template into the next frame.
+Despite achieving certain efficiency gains, SGLATrack is still constrained by the one-stage architecture that can result in repeated template feature computations. To this end, we further propose a more efficient version, i.e., SGLATrackV2, by restructuring SGLATrack into an adaptive two-stream one-stage framework. Specifically, this novel framework consists of two separate branches: one dedicated to template feature extraction, and the other jointly handling search feature extraction and interaction. The first branch is only activated in the initial frame to cache template features, while the second branch seamlessly incorporates the SGLA approach for adaptive relation modeling in subsequent frames, thereby avoiding both frequent template feature extraction and redundant feature interaction. 
 
 [Paper](https://ieeexplore.ieee.org/abstract/document/11812706/) · [V2 code and instructions](SGLATrackV2)
 
