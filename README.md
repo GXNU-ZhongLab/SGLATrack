@@ -14,7 +14,7 @@ V1 uses a single vision transformer to match the target template against the sea
 
 V2 encodes the target template once in the first frame and caches its features. In each later frame, the search branch uses those features from its first layer and applies V1’s layer selection to skip redundant computation. To follow changes in the target’s appearance, it also carries a few search tokens that best match the template into the next frame.
 
-[Paper](https://ieeexplore.ieee.org/abstract/document/11812706/) · [V2 code and instructions](SGLATrackV2/README.md)
+[Paper](https://ieeexplore.ieee.org/abstract/document/11812706/) · [V2 code and instructions](SGLATrackV2)
 
 ![V2 architecture showing the cached template branch and the adaptive search branch, with selected search tokens passed to the next frame.](assets/2overall.png)
 
